@@ -1,0 +1,13 @@
+      - name: Capacitor project banao
+        run: |
+          SRC=$(dirname "$(find . -name index.html -not -path './node_modules/*' -not -path './apk/*' | head -1)")
+          echo "Web files folder: $SRC"
+          ls "$SRC"
+          mkdir apk && cd apk
+          npm init -y
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          mkdir www
+          cp -r "../$SRC"/. www/
+          npx cap init "Al Sameer Workshop" com.alsameer.workshop --web-dir www
+          npx cap add android
+          npx cap sync android
